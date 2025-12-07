@@ -1,0 +1,100 @@
+<!-- Quick HTML test to verify courses render without duplicates in the browser -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course Render Test</title>
+  <style>
+    body { font-family: monospace; padding: 20px; background: #f5f5f5; }
+    .result { background: white; padding: 20px; border-radius: 8px; margin: 10px 0; }
+    .pass { border-left: 4px solid green; }
+    .fail { border-left: 4px solid red; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #0b74f6; color: white; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Course Rendering Test</h1>
+  <div id="results"></div>
+
+  <script>
+    const API = 'http://localhost:3000/api';
+
+    async function testCourses() {
+      const resultsDiv = document.getElementById('results');
+      
+      try {
+        // Fetch courses from API
+        const res = await fetch(`${API}/courses`);
+        const courses = await res.json();
+
+        // Create HTML grid like the app does
+        const grid = document.createElement('div');
+        grid.style.display = 'grid';
+        grid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+        grid.style.gap = '10px';
+        grid.style.marginTop = '20px';
+
+        courses.forEach(course => {
+          const card = document.createElement('div');
+          card.style.border = '1px solid #ddd';
+          card.style.padding = '10px';
+          card.style.borderRadius = '8px';
+          card.style.background = 'white';
+          card.innerHTML = `
+            <div style="font-size: 24px; margin-bottom: 5px;">${course.icon}</div>
+            <strong>${course.name}</strong>
+            <div style="font-size: 12px; color: #666;">$${course.price} • ${course.weeks}w</div>
+          `;
+          grid.appendChild(card);
+        });
+
+        // Check for duplicates
+        const names = courses.map(c => c.name);
+        const uniqueNames = new Set(names);
+        const hasDuplicates = uniqueNames.size !== courses.length;
+
+        const result = document.createElement('div');
+        result.className = `result ${hasDuplicates ? 'fail' : 'pass'}`;
+        result.innerHTML = `
+          <h3>${hasDuplicates ? '❌ FAILED' : '✅ PASSED'}</h3>
+          <p><strong>Total Courses:</strong> ${courses.length}</p>
+          <p><strong>Unique Courses:</strong> ${uniqueNames.size}</p>
+          <p><strong>Status:</strong> ${hasDuplicates ? 'DUPLICATES FOUND' : 'No duplicates - all unique'}</p>
+          <table>
+            <tr>
+              <th>Icon</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Weeks</th>
+              <th>Lessons</th>
+            </tr>
+            ${courses.map(c => `
+              <tr>
+                <td>${c.icon}</td>
+                <td>${c.name}</td>
+                <td>$${c.price}</td>
+                <td>${c.weeks}</td>
+                <td>${c.lessons}</td>
+              </tr>
+            `).join('')}
+          </table>
+        `;
+        resultsDiv.appendChild(result);
+
+        // Add visual grid
+        const gridSection = document.createElement('div');
+        gridSection.innerHTML = '<h3>Course Grid Preview (4 columns):</h3>';
+        gridSection.appendChild(grid);
+        resultsDiv.appendChild(gridSection);
+
+      } catch (err) {
+        resultsDiv.innerHTML = `<div class="result fail"><h3>❌ Error</h3><p>${err.message}</p></div>`;
+      }
+    }
+
+    // Run test
+    testCourses();
+  </script>
+</body>
+</html>
