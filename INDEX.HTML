@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BROTO TYPE — Courses</title>
+  <meta name="description" content="BROTO TYPE - multi-course learning platform" />
+  <link rel="stylesheet" href="STYLE.CSS" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">BROTO TYPE</a>
+      <div class="auth-buttons">
+        <button class="btn ghost" id="open-signin" data-modal="signin-modal">Sign In</button>
+        <button class="btn primary" id="open-login" data-modal="login-modal">Log In</button>
+        <div id="user-menu" class="user-menu hidden">
+          <button id="view-mycourses">My Courses</button>
+          <button id="logout">Logout</button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-bar">
+      <div class="container nav-inner">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#mycourses">My Courses</a></li>
+          <li><a href="#pricing">Price of All Courses</a></li>
+        </ul>
+        <button class="nav-toggle" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Auth Modals -->
+  <div id="signin-modal" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>Sign Up</h2>
+      <form id="signup-form">
+        <input type="text" id="signup-name" placeholder="Full Name" required />
+        <input type="email" id="signup-email" placeholder="Email" required />
+        <input type="password" id="signup-password" placeholder="Password" required />
+        <button type="submit" class="btn primary full-width">Sign Up</button>
+        <p id="signup-message" class="message"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="login-modal" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <h2>Log In</h2>
+      <form id="login-form">
+        <input type="email" id="login-email" placeholder="Email" required />
+        <input type="password" id="login-password" placeholder="Password" required />
+        <button type="submit" class="btn primary full-width">Log In</button>
+        <p id="login-message" class="message"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Enrollment Modal -->
+  <div id="enroll-modal" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content enroll-content">
+      <button class="modal-close">&times;</button>
+      <div id="enroll-course-detail"></div>
+      <button id="enroll-btn" class="btn primary full-width">Enroll Now</button>
+      <p id="enroll-message" class="message"></p>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero container">
+      <h1>Learn. Build. Ship.</h1>
+      <p class="lead">Choose from hands-on courses: JavaScript, UI/UX, Python, Cyber Security, Node.js, Flutter, React, Java, PHP, Rust, Django, SQL, AI, LLM, CEO.</p>
+    </section>
+
+    <section id="courses" class="container courses-section">
+      <h2>Courses</h2>
+      <p class="muted">Hover a card to see details. Enroll to start learning.</p>
+      <div class="courses-grid" id="courses-grid">
+        <!-- Dynamically populated from API -->
+      </div>
+    </section>
+        <!-- Repeat card for each course -->
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>JavaScript</h3>
+              <span class="price">$49</span>
+            </div>
+            <p class="short">Essential JS from basics to projects.</p>
+            <div class="card-footer">Beginner → Advanced</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>JavaScript — Course Details</h4>
+                <ul>
+                  <li>Duration: 8 weeks</li>
+                  <li>Lessons: 48</li>
+                  <li>Projects: 6</li>
+                  <li>Includes: DOM, Fetch, Build Tools</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>UI / UX</h3>
+              <span class="price">$59</span>
+            </div>
+            <p class="short">Design systems, prototyping and user research.</p>
+            <div class="card-footer">Design & Research</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>UI / UX — Course Details</h4>
+                <ul>
+                  <li>Duration: 6 weeks</li>
+                  <li>Lessons: 36</li>
+                  <li>Projects: 4</li>
+                  <li>Includes: Figma, Prototyping, Testing</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>Python</h3>
+              <span class="price">$59</span>
+            </div>
+            <p class="short">From scripting to web and data.</p>
+            <div class="card-footer">Versatile & Powerful</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>Python — Course Details</h4>
+                <ul>
+                  <li>Duration: 10 weeks</li>
+                  <li>Lessons: 60</li>
+                  <li>Projects: 8</li>
+                  <li>Includes: Web, Data, Automation</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>Cyber Security</h3>
+              <span class="price">$69</span>
+            </div>
+            <p class="short">Learn defensive & offensive fundamentals.</p>
+            <div class="card-footer">Security Essentials</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>Cyber Security — Course Details</h4>
+                <ul>
+                  <li>Duration: 8 weeks</li>
+                  <li>Lessons: 40</li>
+                  <li>Projects: 5</li>
+                  <li>Includes: Networking, Pentesting</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>Node JS</h3>
+              <span class="price">$55</span>
+            </div>
+            <p class="short">Backend with Node and Express.</p>
+            <div class="card-footer">Server-side JS</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>Node JS — Course Details</h4>
+                <ul>
+                  <li>Duration: 7 weeks</li>
+                  <li>Lessons: 42</li>
+                  <li>Projects: 5</li>
+                  <li>Includes: APIs, DB, Auth</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>Flutter</h3>
+              <span class="price">$65</span>
+            </div>
+            <p class="short">Cross-platform mobile apps.</p>
+            <div class="card-footer">Mobile Development</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>Flutter — Course Details</h4>
+                <ul>
+                  <li>Duration: 8 weeks</li>
+                  <li>Lessons: 44</li>
+                  <li>Projects: 6</li>
+                  <li>Includes: Widgets, State, Deployment</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <!-- Add other courses similarly: React, Java, PHP, Rust, Django, SQL, AI, LLM, CEO -->
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>React</h3>
+              <span class="price">$59</span>
+            </div>
+            <p class="short">Component-driven UI and state management.</p>
+            <div class="card-footer">Modern Web</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>React — Course Details</h4>
+                <ul>
+                  <li>Duration: 7 weeks</li>
+                  <li>Lessons: 45</li>
+                  <li>Projects: 5</li>
+                  <li>Includes: Hooks, Router, State</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>Java</h3>
+              <span class="price">$49</span>
+            </div>
+            <p class="short">Core Java, OOP and backend basics.</p>
+            <div class="card-footer">Robust & Typed</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>Java — Course Details</h4>
+                <ul>
+                  <li>Duration: 9 weeks</li>
+                  <li>Lessons: 50</li>
+                  <li>Projects: 6</li>
+                  <li>Includes: OOP, Spring Intro</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>PHP</h3>
+              <span class="price">$39</span>
+            </div>
+            <p class="short">Web development with PHP and frameworks.</p>
+            <div class="card-footer">Server-side Web</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>PHP — Course Details</h4>
+                <ul>
+                  <li>Duration: 6 weeks</li>
+                  <li>Lessons: 32</li>
+                  <li>Projects: 4</li>
+                  <li>Includes: Laravel basics</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>Rust</h3>
+              <span class="price">$79</span>
+            </div>
+            <p class="short">Systems programming and safe concurrency.</p>
+            <div class="card-footer">Performance & Safety</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>Rust — Course Details</h4>
+                <ul>
+                  <li>Duration: 10 weeks</li>
+                  <li>Lessons: 55</li>
+                  <li>Projects: 7</li>
+                  <li>Includes: Ownership, Concurrency</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>Django</h3>
+              <span class="price">$59</span>
+            </div>
+            <p class="short">Full-stack Python with Django.</p>
+            <div class="card-footer">Web Framework</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>Django — Course Details</h4>
+                <ul>
+                  <li>Duration: 8 weeks</li>
+                  <li>Lessons: 48</li>
+                  <li>Projects: 6</li>
+                  <li>Includes: Auth, ORM, Deployment</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>SQL</h3>
+              <span class="price">$29</span>
+            </div>
+            <p class="short">Databases, queries and optimization.</p>
+            <div class="card-footer">Data Foundations</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>SQL — Course Details</h4>
+                <ul>
+                  <li>Duration: 4 weeks</li>
+                  <li>Lessons: 20</li>
+                  <li>Projects: 3</li>
+                  <li>Includes: Joins, Indexes, Performance</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>AI</h3>
+              <span class="price">$99</span>
+            </div>
+            <p class="short">Intro to AI concepts and projects.</p>
+            <div class="card-footer">Machine Intelligence</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>AI — Course Details</h4>
+                <ul>
+                  <li>Duration: 12 weeks</li>
+                  <li>Lessons: 80</li>
+                  <li>Projects: 10</li>
+                  <li>Includes: Models, Training, Ethics</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>LLM</h3>
+              <span class="price">$109</span>
+            </div>
+            <p class="short">Large language model usage and fine-tuning.</p>
+            <div class="card-footer">Advanced AI</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>LLM — Course Details</h4>
+                <ul>
+                  <li>Duration: 10 weeks</li>
+                  <li>Lessons: 60</li>
+                  <li>Projects: 8</li>
+                  <li>Includes: Prompting, Fine-tuning</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="card-inner">
+            <div class="card-top">
+              <h3>CEO</h3>
+              <span class="price">$129</span>
+            </div>
+            <p class="short">Leadership, strategy and company building.</p>
+            <div class="card-footer">Leadership Track</div>
+            <div class="card-overlay">
+              <div class="overlay-content">
+                <h4>CEO — Course Details</h4>
+                <ul>
+                  <li>Duration: 12 weeks</li>
+                  <li>Lessons: 40</li>
+                  <li>Projects: 6</li>
+                  <li>Includes: Strategy, Growth, Leadership</li>
+                </ul>
+              </div>
+            </div>
+            <div class="bottom-border"></div>
+          </div>
+        </article>
+
+    <section id="features" class="container features">
+      <h2>Existing Features</h2>
+      <ul>
+        <li>✓ Project-based lessons and real-world challenges</li>
+        <li>✓ Responsive UI and interactive course cards</li>
+        <li>✓ User authentication (Sign Up / Log In)</li>
+        <li>✓ Course enrollment tracking</li>
+        <li>✓ My Courses dashboard (coming soon)</li>
+        <li>✓ Community Q&A and mentor support</li>
+      </ul>
+    </section>
+
+    <section id="pricing" class="container pricing">
+      <h2>Price of All Courses</h2>
+      <p class="muted">Prices are listed on each course card above.</p>
+    </section>
+
+    <section id="about" class="container" aria-labelledby="about-heading">
+      <h2 id="about-heading">About BROTO TYPE</h2>
+      <p>BROTO TYPE offers focused learning tracks across software, design, and AI — built to help you ship projects and level up your career. Founded by Shyam Raj, part of SRJ Groups.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Founder:</strong> Shyam Raj
+      </div>
+      <div>
+        <strong>Company:</strong> SRJ Groups
+      </div>
+      <div class="copyright">© <span id="year">2025</span> BROTO TYPE</div>
+    </div>
+  </footer>
+
+  <script src="CLIENT.JS" defer></script>
+</body>
+</html>
